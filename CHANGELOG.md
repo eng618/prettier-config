@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.11.0](https://github.com/eng618/prettier-config/compare/prettier-config-v2.10.2...prettier-config-v2.11.0) (2026-12-23)
+
+
+### Features
+
+* add custom changelog sections to release-please configuration ([3d9097a](https://github.com/eng618/prettier-config/commit/3d9097a57ad1ebec8e937f3e9ddf07f80237540b))
+
+
+### Maintenance
+
+* update dependabot configuration for bun and github-actions ([7076cd1](https://github.com/eng618/prettier-config/commit/7076cd11d9834cccf256219162986ac31a1ad6ce))
+* update dependencies, add repository validation script and tests ([19eff70](https://github.com/eng618/prettier-config/commit/19eff70d18d281e549318464cdcce25c9d9d5475))
+
 ## [2.10.2](https://github.com/eng618/prettier-config/compare/prettier-config-v2.10.1...prettier-config-v2.10.2) (2026-08-07)
 
 
