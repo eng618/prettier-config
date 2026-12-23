@@ -103,6 +103,12 @@ Add these to your `package.json` for easy formatting:
 }
 ```
 
+### Validating changes to this config
+
+After updating dependencies, run `bun run validate` from the repository root. It runs formatting tests and checks
+repository formatting without rewriting files. Run `bun run test` for just the tests. Each example checks the expected
+output and verifies that formatting it again makes no changes.
+
 ## 📄 License
 
 [MIT](LICENSE) © [Eric N. Garcia](https://garciaericn.com)

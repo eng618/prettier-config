@@ -3,7 +3,6 @@
 const config = {
   plugins: [
     import.meta.resolve('prettier-plugin-organize-imports'),
-    import.meta.resolve('prettier-plugin-packagejson'),
     // @homer0/prettier-plugin-jsdoc is disabled: v11.0.2 uses createRequire() on ESM provider
     // files (app.js loadProviders), which Node rejects. Re-enable once a fix is published.
     // Tracking: https://github.com/homer0/prettier-plugin-jsdoc/issues
@@ -12,6 +11,8 @@ const config = {
     import.meta.resolve('prettier-plugin-curly'),
     import.meta.resolve('prettier-plugin-prisma'),
     import.meta.resolve('prettier-plugin-multiline-arrays'),
+    // Both plugins provide a JSON parser. Keep package sorting last among them.
+    import.meta.resolve('prettier-plugin-packagejson'),
     import.meta.resolve('prettier-plugin-tailwindcss'),
   ],
   arrowParens: 'always',

@@ -15,7 +15,9 @@
   "scripts": {
     "format": "bunx prettier --write .",
     "lint": "bunx prettier --check .",
-    "release": "echo 'Releases are handled by release-please'"
+    "release": "echo 'Releases are handled by release-please'",
+    "test": "node --test test/config.test.js",
+    "validate": "bun run test && bun run lint"
   },
   "prettier": "./index.js",
   "resolutions": {
@@ -24,17 +26,17 @@
   },
   "dependencies": {
     "@homer0/prettier-plugin-jsdoc": "^12.0.0",
-    "prettier-plugin-curly": "^0.4.1",
-    "prettier-plugin-multiline-arrays": "^4.1.8",
+    "prettier-plugin-curly": "^0.4.3",
+    "prettier-plugin-multiline-arrays": "^4.1.11",
     "prettier-plugin-organize-imports": "^4.3.0",
-    "prettier-plugin-packagejson": "^3.0.2",
+    "prettier-plugin-packagejson": "^3.1.0",
     "prettier-plugin-prisma": "^5.0.0",
-    "prettier-plugin-sh": "^0.18.1",
+    "prettier-plugin-sh": "^0.20.2",
     "prettier-plugin-sql": "^0.20.0",
-    "prettier-plugin-tailwindcss": "^0.8.0"
+    "prettier-plugin-tailwindcss": "^0.8.1"
   },
   "devDependencies": {
-    "prettier": "^3.8.3",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {

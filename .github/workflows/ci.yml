@@ -1,9 +1,6 @@
 name: CI
 permissions:
-  checks: read # Allows status checks
-  contents: write # Allows commits and tags
-  packages: write # Allows npm publish
-  pull-requests: write # For PRs if needed
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -18,6 +15,7 @@ on:
 
 jobs:
   fossa-scan:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') && !contains(github.event.head_commit.message, 'skip ci') }}
     steps:
@@ -38,12 +36,19 @@ jobs:
           run-tests: true
 
   build:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') && !contains(github.event.head_commit.message, 'skip ci') }}
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout code
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -53,10 +58,11 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Lint
-        run: bun run lint
+      - name: Validate Prettier config and repository formatting
+        run: bun run validate
 
   release:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
