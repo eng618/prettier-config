@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.1](https://github.com/eng618/prettier-config/compare/prettier-config-v2.11.0...prettier-config-v2.11.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* add declare keyword to config type definition ([6123fe3](https://github.com/eng618/prettier-config/commit/6123fe3eaf240c32ecda579c3a759103677874d0))
+
 ## [2.11.0](https://github.com/eng618/prettier-config/compare/prettier-config-v2.10.2...prettier-config-v2.11.0) (2026-12-23)
 
 
